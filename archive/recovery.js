@@ -18,6 +18,20 @@
   function paragraphList(parent, paragraphs) {
     for (const line of paragraphs || []) {
       if (typeof line !== "string") continue;
+      if (/^(I|II|III) — /.test(line)) {
+        const heading = document.createElement("h3");
+        heading.className = "record-chapter-heading";
+        heading.textContent = line;
+        parent.appendChild(heading);
+        continue;
+      }
+      if (line === "***") {
+        const divider = document.createElement("hr");
+        divider.className = "record-memory-break";
+        divider.setAttribute("aria-label", "Interrupted memory");
+        parent.appendChild(divider);
+        continue;
+      }
       const p = document.createElement("p");
       p.textContent = line;
       parent.appendChild(p);
