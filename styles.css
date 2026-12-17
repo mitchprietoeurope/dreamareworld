@@ -759,3 +759,25 @@ footer .hidden-archive:focus-visible { outline: 1px solid #d5b57b; outline-offse
   .home .dreamer-name { display: block; }
   .home .dreamer-name span { display: block; margin-top: 8px; }
 }
+
+
+/* Recovered multi-part dream chapters and the break between dream sessions. */
+.archive-body .record-content .record-chapter-heading {
+  margin: clamp(42px, 6vw, 72px) 0 24px;
+  padding-top: 21px;
+  border-top: 1px solid rgba(196,170,120,.35);
+  font-family: inherit;
+  font-size: clamp(.88rem, 1.4vw, 1.07rem);
+  font-weight: 500;
+  letter-spacing: .12em;
+  line-height: 1.5;
+  color: #c4aa78;
+  text-transform: uppercase;
+}
+.archive-body .record-content .record-memory-break {
+  width: min(170px, 40%);
+  height: 1px;
+  border: 0;
+  background: linear-gradient(90deg, transparent, rgba(196,170,120,.65), transparent);
+  margin: 56px auto;
+}
