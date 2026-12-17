@@ -46,7 +46,7 @@ async function matchingKey(supplied, expected) {
 }
 function recoverRecord(env, record) {
   // 047 remains compatible with its original two-part secrets.
-  const partCount = record === "047" ? 2 : 4;
+  const partCount = record === "047" ? 2 : 6;
   const parts = [];
   for (let i = 1; i <= partCount; i++) {
     const raw = env[`RECORD_${record}_PART_${i}`];
