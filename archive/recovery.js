@@ -71,6 +71,7 @@
     if (!data) return;
     if (activeRecord !== record) renderMemory(data);
     activeRecord = record;
+    content.setAttribute("aria-labelledby", "memory-tab-" + record);
     for (const tab of tabs.children) {
       const selected = tab.dataset.record === record;
       tab.setAttribute("aria-selected", String(selected));
@@ -96,7 +97,6 @@
     }
     collection.hidden = false;
     selectRecord(data.record);
-    content.setAttribute("aria-labelledby", "memory-tab-" + data.record);
   }
 
   tabs.addEventListener("keydown", event => {
