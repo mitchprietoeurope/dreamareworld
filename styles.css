@@ -781,3 +781,60 @@ footer .hidden-archive:focus-visible { outline: 1px solid #d5b57b; outline-offse
   background: linear-gradient(90deg, transparent, rgba(196,170,120,.65), transparent);
   margin: 56px auto;
 }
+
+
+/* Session-only recovered memory shelf: no catalogue of undiscovered records. */
+.archive-body .recovered-memories[hidden] { display: none; }
+.archive-body .recovered-memories {
+  margin: clamp(24px, 3vw, 36px) 0 34px;
+  padding: 22px 0 24px;
+  border-top: 1px solid rgba(196,170,120,.32);
+  border-bottom: 1px solid rgba(196,170,120,.18);
+}
+.archive-body .recovered-memories-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin-bottom: 16px;
+  font-size: .67rem;
+  font-weight: 500;
+  letter-spacing: .17em;
+  color: #d3bd8f;
+}
+.archive-body .recovered-memories-label span {
+  font-size: .57rem;
+  color: #829e95;
+  letter-spacing: .12em;
+}
+.archive-body .recovered-tabs {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.archive-body .recovered-tab {
+  padding: 11px 22px;
+  border: 1px solid rgba(196,170,120,.35);
+  background: rgba(8,19,21,.78);
+  color: #acbfb6;
+  cursor: pointer;
+  font-size: .78rem;
+  letter-spacing: .14em;
+  transition: color .18s, border-color .18s, background-color .18s;
+}
+.archive-body .recovered-tab:hover,
+.archive-body .recovered-tab:focus-visible {
+  border-color: #c4aa78;
+  color: #f0dfc0;
+}
+.archive-body .recovered-tab[aria-selected="true"] {
+  border-color: #c4aa78;
+  background: rgba(196,170,120,.15);
+  color: #ead4a6;
+}
+.archive-body .recovered-tab:focus-visible { outline: 2px solid #d6bd8b; outline-offset: 3px; }
+@media (max-width: 560px) {
+  .archive-body .recovered-tabs { gap: 8px; }
+  .archive-body .recovered-tab { padding: 10px 17px; }
+}
