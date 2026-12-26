@@ -1,4 +1,4 @@
-// Dream Archive — protected records 047 and 037.
+// Dream Archive — protected records 047, 037 and 075.
 // Never commit the keys or protected story text. Both are stored as Worker secrets.
 const ALLOWED_ORIGINS = new Set([
   "https://dreamareworld.com",
@@ -46,7 +46,7 @@ async function matchingKey(supplied, expected) {
 }
 function recoverRecord(env, record) {
   // 047 remains compatible with its original two-part secrets.
-  const partCount = record === "047" ? 2 : 6;
+  const partCount = record === "037" ? 6 : 2;
   const parts = [];
   for (let i = 1; i <= partCount; i++) {
     const raw = env[`RECORD_${record}_PART_${i}`];
@@ -110,18 +110,21 @@ export default {
     }
     if (!payload || typeof payload.key !== "string" ||
         payload.key.length > 64 || !/^[a-zA-Z0-9 ]+$/.test(payload.key.trim()) ||
-        (payload.record && payload.record !== "047" && payload.record !== "037")) {
+        (payload.record && payload.record !== "047" && payload.record !== "037" && payload.record !== "075")) {
       trackRecovery(env, "unknown", "invalid_request");
       return json({error: "Invalid request."}, 400, origin);
     }
     const supplied = normalizeKey(payload.key);
-    // Evaluate both entries; no public catalogue and no secret in GitHub or browser JS.
+    // Evaluate the configured entries; no public catalogue and no secret in GitHub or browser JS.
     const expected047 = normalizeKey(env.RECOVERY_KEY_047);
     const match047 = /^\d{4}$/.test(supplied) && await matchingKey(supplied, expected047);
     const match037 = env.RECOVERY_KEY_037
       ? await matchingKey(supplied, normalizeKey(env.RECOVERY_KEY_037))
       : false;
-    const record = match047 ? "047" : match037 ? "037" : null;
+    const match075 = env.RECOVERY_KEY_075
+      ? await matchingKey(supplied, normalizeKey(env.RECOVERY_KEY_075))
+      : false;
+    const record = match047 ? "047" : match037 ? "037" : match075 ? "075" : null;
     if (!record || (payload.record && payload.record !== record)) {
       trackRecovery(env, "unknown", "wrong_key");
       return json({error: "Recovery key not recognized."}, 401, origin);
